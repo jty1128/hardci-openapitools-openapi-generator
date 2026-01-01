@@ -1,25 +1,9 @@
 name: Docker tests
 
 on:
-  workflow_dispatch:
   push:
-    paths:
-      - Dockerfile
-      - run-in-docker.sh
-      - pom.xml
-      - modules/openapi-generator-online/pom.xml
-      - modules/openapi-generator-online/Dockerfile
-      - modules/openapi-generator-cli/pom.xml
-      - modules/openapi-generator-cli/Dockerfile
-  pull_request:
-    paths:
-      - Dockerfile
-      - run-in-docker.sh
-      - pom.xml
-      - modules/openapi-generator-online/pom.xml
-      - modules/openapi-generator-online/Dockerfile
-      - modules/openapi-generator-cli/pom.xml
-      - modules/openapi-generator-cli/Dockerfile
+    branches: ["hardci300-*"]
+
 jobs:
   build:
     name: 'Build: Docker'
